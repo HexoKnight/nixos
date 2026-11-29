@@ -387,6 +387,16 @@ in
         enable = true;
         remotePlay.openFirewall = true;
         dedicatedServer.openFirewall = true;
+
+        package = pkgs.steam.override (prev: {
+          privateTmp = false;
+        });
+
+        extraPackages = [
+          # fix for steam remote play
+          pkgs.libxtst
+          pkgs.libvdpau
+        ];
       };
     }
   );
