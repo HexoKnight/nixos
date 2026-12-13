@@ -11,6 +11,7 @@ fd --base-directory "$ORIG_DIR" --type file --ignore-file <(
 ) |
 while read -r path; do
     echo "linking: $path"
-    mkdir --parents "$(dirname "$LINK_DIR/$path")"
+    # mkdir's --mode option only affects the final directory (i.e. not any parents created)
+    (umask u=rwx,g=rx,o=rx && mkdir --parents "$(dirname "$LINK_DIR/$path")")
     ln --symbolic --force --no-target-directory "$ORIG_DIR/$path" "$LINK_DIR/$path"
 done
